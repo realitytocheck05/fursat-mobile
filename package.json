@@ -2,15 +2,20 @@
   "name": "bjnexus-hospitality",
   "private": true,
   "type": "module",
-  "packageManager": "pnpm@10.28.0",
-  "engines": { "node": ">=22" },
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "import:fursat": "tsx scripts/import-fursat.ts",
     "test": "vitest run",
-    "typecheck": "pnpm -r --if-present typecheck",
-    "dev:guest": "pnpm --filter guest dev",
-    "dev:ops": "pnpm --filter ops dev",
-    "build": "pnpm -r --if-present build"
+    "lint": "npm run typecheck",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "dev": "npm run dev --workspace=apps/guest",
+    "dev:guest": "npm run dev --workspace=apps/guest",
+    "dev:ops": "npm run dev --workspace=apps/ops",
+    "build": "npm run build --workspace=apps/guest",
+    "build:all": "npm run build --workspaces --if-present",
+    "start": "npm run preview --workspace=apps/guest"
   },
   "devDependencies": {
     "@electric-sql/pglite": "^0.5.16",
@@ -18,5 +23,10 @@
     "tsx": "^4.23.15",
     "typescript": "^5.9.3",
     "vitest": "^5.1.0"
-  }
+  },
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "trustedDependencies": ["esbuild"]
 }

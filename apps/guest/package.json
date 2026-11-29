@@ -4,9 +4,9 @@
   "version": "0.1.0",
   "type": "module",
   "scripts": {
-    "dev": "vite --host",
+    "dev": "vite --host 0.0.0.0 --port 3000",
     "build": "vite build",
-    "preview": "vite preview --host",
+    "preview": "vite preview --host 0.0.0.0 --port 3000",
     "typecheck": "tsc -p tsconfig.json",
     "cap:add": "cap add android && cap add ios",
     "cap:sync": "vite build && cap sync",
@@ -14,8 +14,8 @@
     "cap:ios": "cap open ios"
   },
   "dependencies": {
-    "@bjn/brand": "workspace:*",
-    "@bjn/core": "workspace:*",
+    "@bjn/brand": "*",
+    "@bjn/core": "*",
     "@capacitor/app": "^8.1.2",
     "@capacitor/core": "^8.6.2",
     "@capacitor/haptics": "^8.0.2",

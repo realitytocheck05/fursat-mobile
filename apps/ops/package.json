@@ -10,8 +10,8 @@
     "typecheck": "tsc -p tsconfig.json --noEmit"
   },
   "dependencies": {
-    "@bjn/brand": "workspace:*",
-    "@bjn/core": "workspace:*",
+    "@bjn/brand": "*",
+    "@bjn/core": "*",
     "@supabase/supabase-js": "^2.119.0",
     "next": "^16.4.6",
     "react": "^19.3.1",
