@@ -26,5 +26,25 @@ SUPABASE_URL, SUPABASE_ANON_KEY, SUPABASE_SERVICE_ROLE_KEY, TABLE_QR_SECRET, VIT
 - Fonts load from Google Fonts; self-host Playfair + Poppins before the store build (offline first launch).
 - Deep-link files need the Apple Team ID and the Play signing SHA-256.
 
+## Live status (owner to confirm; unknown until checked)
+- Repo: github.com/realitytocheck05/fursat-mobile, main. Only starter v0.1.1 (A1-A3) is built.
+- Supabase project live: unknown. Vercel ops live: unknown. app.fursatind.in DNS live: unknown.
+- Rista API access: no. PayU keys: no.
+- Not built yet: A4, A5, A6 (no docs/DESIGN.md), B1 and later, staff board, all buzzer work.
+
 ## Next
-B1 (shell + Home) → B2 (menu from Supabase) → B3 (dish sheet + reels) → C1 (QR route in guest calling /api/table/join).
+A4 (PWA polish, real icons, self-hosted fonts) -> A5 (design system + motion kit) -> A6 (mobile layout direction + docs/DESIGN.md; every later screen follows it) -> B1 -> B2 -> B3 -> C1.
+Then the staff board (C4) and the v1 pilot jobs. Buzzer pilot set (P0, C3b, C4b, C4c) starts after C4.
+
+## Phase K: table-call buzzer (planned, nothing built)
+Order: P0 (ntfy phone test, no code) -> C3b (schema) -> C4b (routing + accept-by-one) -> C4c (repeat every 30 s, escalate at 60 s) -> C4d (staff push) -> C4e-1/2/3 (captain Expo app) -> F1b (manager console) -> G2b (device matrix) -> G3b (rollout).
+Schema facts to respect: `tenant` is a text slug; staff roles are waiter|kitchen|manager|owner (a captain is `waiter`); service_calls status is open|ack|done ('ack' = accepted); calls_staff policy must be replaced by select-only plus security-definer functions.
+
+## Open VERIFY items (buzzer)
+1. pg_cron sub-minute schedules on our Supabase plan (else external cron every minute).
+2. Expo Push API fields: high priority, channelId, custom sound, iOS time-sensitive.
+3. Custom Android channel sound length limit.
+4. Whether a data-only push can dismiss other captains' alerts when the app is killed.
+5. EAS internal APK for captains; iPhone needs TestFlight and an Apple Developer account.
+6. Supabase Realtime filter limits for the manager grid.
+7. Expo inside a pnpm workspace (Metro config, hoisting) and Capacitor push conflicts.
